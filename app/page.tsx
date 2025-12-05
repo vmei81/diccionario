@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 // --- Configuración ---
 
 // ¡CAMBIA EL NOMBRE DE TU APP AQUÍ! 👇
-const APP_NAME = "LingoPop V1"; 
+const APP_NAME = "LingoPop"; 
 
 const LANGUAGES = [
   "English", "Spanish", "Mandarin", "Hindi", "Arabic", 

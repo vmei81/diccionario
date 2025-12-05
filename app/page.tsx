@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 // --- Configuración ---
 
 // ¡CAMBIA EL NOMBRE DE TU APP AQUÍ! 👇
-const APP_NAME = "Diccionario"; 
+const APP_NAME = "LingoPop V1"; 
 
 const LANGUAGES = [
   "English", "Spanish", "Mandarin", "Hindi", "Arabic", 
@@ -226,7 +226,8 @@ export default function LingoPopDictionary() {
             <div className="absolute -top-3 -right-2 bg-purple-500 text-white text-xs font-bold px-3 py-1 -rotate-2 rounded shadow-sm border border-black">
               VIBE CHECK ✨
             </div>
-            <p className="text-purple-900 text-base font-medium italic">"{data.usage_note}"</p>
+            {/* CORREGIDO: Usamos &quot; en lugar de " */}
+            <p className="text-purple-900 text-base font-medium italic">&quot;{data.usage_note}&quot;</p>
           </div>
 
           <button 
@@ -265,9 +266,11 @@ export default function LingoPopDictionary() {
             className="absolute w-full h-full backface-hidden bg-yellow-300 border-4 border-black rounded-3xl shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center justify-center p-6 rotate-y-180"
             style={{ transform: 'rotateY(180deg)', backfaceVisibility: 'hidden' }}
           >
-            <p className="text-xl font-bold text-black mb-4 leading-snug">"{item.definition}"</p>
+            {/* CORREGIDO: Usamos &quot; en lugar de " */}
+            <p className="text-xl font-bold text-black mb-4 leading-snug">&quot;{item.definition}&quot;</p>
             <div className="w-16 h-1 bg-black rounded-full mb-4"></div>
-            <p className="text-sm text-gray-800 italic bg-white/50 p-2 rounded-lg">"{item.examples[0].target}"</p>
+            {/* CORREGIDO: Usamos &quot; en lugar de " */}
+            <p className="text-sm text-gray-800 italic bg-white/50 p-2 rounded-lg">&quot;{item.examples[0].target}&quot;</p>
           </div>
         </motion.div>
       </div>
@@ -285,8 +288,9 @@ export default function LingoPopDictionary() {
             className="text-2xl font-black tracking-tighter text-indigo-600 flex items-center gap-2 cursor-pointer"
             onClick={() => setMode('search')}
         >
-          <img src="/logo.png" alt="Logo de la App" className="w-14 h-14 object-contain" />
-  {APP_NAME}
+          {/* Si tienes un logo.png en public, descomenta la siguiente línea */}
+          {/* <img src="/logo.png" alt="Logo" className="w-8 h-8 object-contain" /> */}
+          <Sparkles className="fill-yellow-400 text-black w-6 h-6" /> {APP_NAME}
         </h1>
         <div className="flex gap-2">
           <button 
